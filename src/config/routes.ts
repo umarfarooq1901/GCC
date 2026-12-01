@@ -29,7 +29,7 @@ export const ROUTES = {
   // Conference
   conference: { path: "/conference", title: "About Conference", section: "Conference", description: "Keynotes, CXO panels and executive interviews.", status: "building" },
   participants: { path: "/conference/participants", title: "2027 Participants", section: "Conference", description: "Organisations taking part in 2027.", status: "building" },
-  speakers: { path: "/conference/speakers", title: "2027 Speakers", section: "Conference", description: "Speakers at India GCC Show 2027.", status: "building" },
+  speakers: { path: "/conference/speakers", title: "2027 Speakers", section: "Conference", description: "Meet the GCC heads and global executives speaking at India GCC Show 2027 in Bengaluru.", status: "live" },
   agenda: { path: "/conference/agenda", title: "2027 Agenda", section: "Conference", description: "The two-day programme.", status: "building" },
   previousParticipants: { path: "/conference/previous-participants", title: "Previous Participants", section: "Conference", description: "Organisations that have taken part before.", status: "building" },
   previousSpeakers: { path: "/conference/previous-speakers", title: "Previous Speakers", section: "Conference", description: "Speakers from earlier editions.", status: "building" },

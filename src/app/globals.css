@@ -42,6 +42,17 @@
   --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 40s) linear infinite;
   --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }

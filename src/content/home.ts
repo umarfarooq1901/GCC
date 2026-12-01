@@ -206,9 +206,11 @@ export const EXHIBITOR_PROFILE: { label: string; icon: LucideIcon }[] = [
 export const SPEAKERS_INTRO = {
   eyebrow: "2027 Speakers",
   title: "GCC leaders. Parent-company executives. Policy voices.",
-  body: "We're confirming our 2027 line-up now and will announce speakers here first. Know someone who should be on stage?",
-  slots: 4,
-  cta: { label: "Nominate a speaker", href: interestLink("speaker") },
+  body: "Meet the first leaders confirmed for the 2027 stage. Select a speaker to see their profile. More names are on the way.",
+  ctas: [
+    { label: "View all speakers", href: ROUTES.speakers.path, variant: "cta" },
+    { label: "Nominate a speaker", href: interestLink("speaker"), variant: "outline-light" },
+  ],
   icon: Mic2,
 } as const;
 

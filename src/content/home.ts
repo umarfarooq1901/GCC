@@ -1,6 +1,7 @@
 /**
- * Home page copy. Source: "India GCC Show 2027 Landing Page" brief (PDF).
- * Rewritten in a plain, human voice. Keep facts in sync with config/site.ts.
+ * Home page copy. Source: "India GCC Show 2027 Landing Page" brief (PDF),
+ * trimmed per the "GCC SHOW" change list (shorter text, compact layout).
+ * Keep facts in sync with config/site.ts.
  */
 import {
   Briefcase,
@@ -15,7 +16,6 @@ import {
   Landmark,
   Leaf,
   Lightbulb,
-  Mic2,
   Network,
   Rocket,
   ServerCog,
@@ -28,14 +28,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { interestLink, ROUTES } from "@/config/routes";
+import { ABOUT_PAGE, SPEAKERS_PAGE } from "@/content/pages";
 
 /* ------------------------------------------------------------------ Hero */
 export const HERO = {
   kicker: "India GCC Show 2027",
   title: "Where India's Global Capability Centres meet their partners",
   tagline: "From support to ownership. From cost to capability.",
-  intro:
-    "Two days in Bengaluru with the people who run India's capability centres, the executives they report to, and the partners who help them set up, hire and scale.",
   ctas: [
     { label: "Register interest", href: interestLink("delegate"), variant: "cta" },
     { label: "Exhibit", href: interestLink("exhibitor"), variant: "white" },
@@ -43,46 +42,21 @@ export const HERO = {
   ],
 } as const;
 
+/* -------------------------------------------------------------- Speakers */
+export const SPEAKERS_INTRO = {
+  eyebrow: "Speakers",
+  title: SPEAKERS_PAGE.headline,
+  body: SPEAKERS_PAGE.subheading,
+  cta: { label: "View all speakers", href: ROUTES.speakers.path },
+} as const;
+
 /* ------------------------------------------------------------ About intro */
 export const ABOUT_INTRO = {
   eyebrow: "About the show",
-  titleLead: "India's capability centres have",
-  titleHighlight: "outgrown the cost story",
-  paragraphs: [
-    "India GCC Show is a two-day conference and expo for the people who run Global Capability Centres, the parent-company leaders they answer to, and the partners who help them grow.",
-    "A GCC in India today is rarely just a support desk. Many now own product, engineering, AI and strategy for their parent companies. That brings new questions about talent, governance, location and growth, and they're best worked through in a room of people facing the same ones.",
-    "So we're bringing that room together in Bengaluru: GCC heads and CXOs on stage, setup advisors and technology providers on the expo floor, and time set aside for the conversations that usually take months to arrange.",
-  ],
+  titleLead: "Connecting the",
+  titleHighlight: "Global GCC Ecosystem",
+  paragraphs: [ABOUT_PAGE.description[0], ABOUT_PAGE.description[1]],
   cta: { label: "Know more", href: ROUTES.about.path },
-  slots: [
-    { label: "Title Sponsor", body: "One headline partner for 2027. Talk to us about the package.", href: interestLink("sponsor") },
-    { label: "Strategic Partner", body: "For organisations shaping India's GCC ecosystem.", href: interestLink("partner") },
-  ],
-} as const;
-
-/* -------------------------------------------------------------- The shift */
-export const SHIFT = {
-  eyebrow: "Why India GCC Show",
-  title: "The industry has moved on. The conversation needs a place to happen.",
-  shifts: [
-    { from: "Support", to: "Ownership" },
-    { from: "Cost", to: "Capability" },
-    { from: "India centre", to: "Global growth engine" },
-  ],
-  points: [
-    {
-      title: "A shift worth discussing",
-      body: "GCCs now own product, engineering, AI and strategy for their parent companies. We want to talk about what that means in practice, not just celebrate it.",
-    },
-    {
-      title: "Leaders and partners, same room",
-      body: "GCC heads meet the setup advisors, talent partners, technology providers and workspace teams they already work with, and the ones they should be.",
-    },
-    {
-      title: "Built for people who decide",
-      body: "Curated delegates, conversations with senior peers and a VIP networking dinner keep the room focused on the people who make the calls.",
-    },
-  ],
 } as const;
 
 /* ------------------------------------------------------ Event highlights */
@@ -98,7 +72,7 @@ export interface Highlight {
 export const HIGHLIGHTS: Highlight[] = [
   {
     title: "Expert-led keynotes",
-    body: "Short, focused talks from the leaders shaping how GCCs are built and scaled.",
+    body: "Focused talks from the leaders shaping how GCCs are built and scaled.",
     image: "/images/keynote.webp",
     imageAlt: "Speaker on stage addressing a large audience",
     cta: { label: "Apply to speak", href: interestLink("speaker") },
@@ -106,15 +80,15 @@ export const HIGHLIGHTS: Highlight[] = [
   },
   {
     title: "CXO panel discussions",
-    body: "Senior leaders debate strategy, AI, talent, compliance and growth, with room for your questions.",
+    body: "Senior leaders debate strategy, AI, talent and growth.",
     image: "/images/panel.webp",
     imageAlt: "Panellist speaking into a microphone during a discussion",
-    cta: { label: "See the agenda", href: ROUTES.agenda.path },
+    cta: { label: "About the conference", href: ROUTES.conference.path },
     tint: "saffron",
   },
   {
     title: "Executive interviews",
-    body: "One-to-one conversations with GCC heads on how their centres grew, and what they would do differently.",
+    body: "One-to-one conversations with GCC heads on how their centres grew.",
     image: "/images/interview.webp",
     imageAlt: "Two people in a seated on-stage interview",
     cta: { label: "Meet the speakers", href: ROUTES.speakers.path },
@@ -122,26 +96,26 @@ export const HIGHLIGHTS: Highlight[] = [
   },
   {
     title: "Expo floor",
-    body: "Setup advisors, technology, talent and workspace providers, all under one roof.",
+    body: "Setup advisors, technology, talent and workspace providers under one roof.",
     image: "/images/expo.webp",
     imageAlt: "Exhibition hall with rows of stands",
     cta: { label: "Book your stand", href: interestLink("exhibitor") },
     tint: "leaf",
   },
   {
-    title: "VIP networking dinner",
-    body: "An invitation-only evening for speakers, sponsors, exhibitors and senior guests.",
+    title: "The GCC Inner Circle",
+    body: "An exclusive networking dinner on the first day of the show.",
     image: "/images/dinner.webp",
     imageAlt: "Guests raising a toast at an evening dinner",
-    cta: { label: "Sponsor the dinner", href: interestLink("sponsor") },
+    cta: { label: "Request an Invitation", href: ROUTES.innerCircle.path },
     tint: "saffron",
   },
   {
-    title: "Curated meetings",
-    body: "Pre-arranged introductions between GCC leaders and the partners they actually need to meet.",
+    title: "GCC Connect",
+    body: "Pre-scheduled one-to-one meetings between sponsors and GCC decision-makers.",
     image: "/images/meetings.webp",
     imageAlt: "Two professionals reviewing documents together",
-    cta: { label: "Request meetings", href: interestLink("delegate") },
+    cta: { label: "Explore GCC Connect", href: ROUTES.gccConnect.path },
     tint: "navy",
   },
 ];
@@ -154,14 +128,14 @@ export interface Sector {
 }
 
 export const SECTORS: Sector[] = [
-  { title: "BFSI", body: "Banks, insurers and fintechs running core technology and operations from India.", icon: Landmark },
-  { title: "Healthcare and Life Sciences", body: "Pharma, medtech and healthcare data, research and operations.", icon: HeartPulse },
-  { title: "Engineering and R&D", body: "Automotive, semiconductor, aerospace and industrial product engineering.", icon: Wrench },
-  { title: "Technology and Software", body: "Cloud, AI, platform and product engineering centres.", icon: Code2 },
-  { title: "Retail and CPG", body: "Digital commerce, supply chain and customer analytics.", icon: ShoppingBag },
-  { title: "Manufacturing and Energy", body: "Industrial operations, the energy transition and smart manufacturing.", icon: Factory },
-  { title: "Real Estate", body: "Global real estate firms and investors running asset management, analytics and technology from India.", icon: Building2 },
-  { title: "Data Centres and Digital Infrastructure", body: "Data centre, cloud and network players building AI-ready capacity in India.", icon: ServerCog },
+  { title: "BFSI", body: "Banks, insurers and fintechs.", icon: Landmark },
+  { title: "Healthcare and Life Sciences", body: "Pharma, medtech and healthcare data.", icon: HeartPulse },
+  { title: "Engineering and R&D", body: "Automotive, semiconductor and aerospace.", icon: Wrench },
+  { title: "Technology and Software", body: "Cloud, AI, platform and product engineering.", icon: Code2 },
+  { title: "Retail and CPG", body: "Digital commerce, supply chain and analytics.", icon: ShoppingBag },
+  { title: "Manufacturing and Energy", body: "Industrial operations and smart manufacturing.", icon: Factory },
+  { title: "Real Estate", body: "Asset management, analytics and technology.", icon: Building2 },
+  { title: "Data Centres and Digital Infrastructure", body: "AI-ready capacity in India.", icon: ServerCog },
 ];
 
 export const THEMES = [
@@ -202,74 +176,20 @@ export const EXHIBITOR_PROFILE: { label: string; icon: LucideIcon }[] = [
   { label: "Facility management and workplace services", icon: Network },
 ];
 
-/* -------------------------------------------------------------- Speakers */
-export const SPEAKERS_INTRO = {
-  eyebrow: "2027 Speakers",
-  title: "GCC leaders. Parent-company executives. Policy voices.",
-  body: "Meet the first leaders confirmed for the 2027 stage. Select a speaker to see their profile. More names are on the way.",
-  ctas: [
-    { label: "View all speakers", href: ROUTES.speakers.path, variant: "cta" },
-    { label: "Nominate a speaker", href: interestLink("speaker"), variant: "outline-light" },
-  ],
-  icon: Mic2,
-} as const;
-
 /* -------------------------------------------------------- Why Bengaluru */
 export const BENGALURU = {
   eyebrow: "The destination",
   title: "Why Bengaluru",
-  lead: "Where India's GCC story started to scale is where its next chapter should be discussed.",
+  lead: "Where India's GCC story started to scale.",
   points: [
-    { title: "India's largest GCC hub", body: "Bengaluru is home to the biggest concentration of Global Capability Centres in the country." },
-    { title: "Deep talent pools", body: "Engineering, AI and product talent at a depth few cities anywhere can match." },
-    { title: "A mature ecosystem", body: "Startups, universities and service partners that already work with GCCs every day." },
-    { title: "Active state support", body: "A state government that actively backs GCC growth, which makes it the natural place to gather." },
+    { title: "India's largest GCC hub", body: "The biggest concentration of GCCs in the country." },
+    { title: "Deep talent pools", body: "Engineering, AI and product talent at depth." },
+    { title: "A mature ecosystem", body: "Startups, universities and service partners." },
+    { title: "Active state support", body: "A state government that backs GCC growth." },
   ],
 } as const;
 
-/* ------------------------------------------------------- Partner with us */
-export const PARTNER = {
-  eyebrow: "Partner with us",
-  title: "Put your brand in front of the people who decide how India's GCCs grow",
-  options: [
-    { title: "Sponsor", body: "Keynote, session and VIP dinner opportunities, built around what you want to be known for.", href: interestLink("sponsor"), cta: "Book a call to sponsor" },
-    { title: "Exhibit", body: "Stands and state or city pavilions on the expo floor, close to the conference sessions.", href: interestLink("exhibitor"), cta: "Book a call to exhibit" },
-    { title: "Speak", body: "Nominate a leader for a panel, an executive interview or a fireside chat.", href: interestLink("speaker"), cta: "Nominate a speaker" },
-  ],
-  logosTitle: "Our partners",
-  logosNote: "Partner announcements for 2027 are on the way. Your logo could be one of the first here.",
-  logoSlots: 6,
-} as const;
-
-/* ------------------------------------------------------------------- FAQ */
-export const FAQ: { q: string; a: string }[] = [
-  {
-    q: "What is India GCC Show?",
-    a: "A two-day conference and expo in Bengaluru, on 8 and 9 June 2027, for Global Capability Centre leaders, parent-company executives and the solution providers who work with them. Expect keynotes, CXO panels, executive interviews, an expo floor and a VIP networking dinner.",
-  },
-  {
-    q: "Who should attend?",
-    a: "GCC heads and managing directors, plus senior leaders across technology, HR, operations, risk, product, workplace and sustainability. It's also built for companies that support GCCs, from setup advisors to technology and workspace providers.",
-  },
-  {
-    q: "How much is a delegate pass?",
-    a: "Pass details will be confirmed soon. Register your interest and you'll hear from us as soon as passes open.",
-  },
-  {
-    q: "How do I exhibit or sponsor?",
-    a: "Book a call with our team using the form below. We'll walk you through stands, pavilions and sponsorship options and help you pick what fits your goals.",
-  },
-  {
-    q: "Where is the venue?",
-    a: "The show takes place in Bengaluru, India. We'll announce the exact venue shortly, and everyone who registers interest will hear first.",
-  },
-  {
-    q: "Can I nominate a speaker?",
-    a: "Yes. Choose Speaker in the form below, or book a call, and tell us a little about the person and the topic they'd bring.",
-  },
-];
-
-/* ------------------------------------------------------- Register interest */
+/* ------------------------------------------------------- Register (page) */
 export const REGISTER = {
   eyebrow: "Get involved",
   title: "Register your interest",

@@ -3,23 +3,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { submitRegisterInterest } from "@/server/actions/forms";
-import { INTEREST_ROLES, registerInterestSchema, type InterestRole, type RegisterInterestInput } from "@/lib/validations/forms";
+import { INTEREST_ROLES, registerInterestSchema, type RegisterInterestInput } from "@/lib/validations/forms";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const HASH_PREFIX = "#register-";
-
-/** Maps "#register-exhibitor" style hashes (see `interestLink`) to form values. */
-function rolesFromHash(hash: string): { role: InterestRole; wantsBrochure: boolean } | null {
-  if (!hash.startsWith(HASH_PREFIX)) return null;
-  const key = hash.slice(HASH_PREFIX.length);
-  if (key === "brochure") return { role: "exhibitor", wantsBrochure: true };
-  const match = INTEREST_ROLES.find((r) => r.value === key);
-  return match ? { role: match.value, wantsBrochure: false } : null;
-}
 
 const inputClass =
   "h-12 w-full rounded-xl border bg-white px-4 text-[0.95rem] text-ink outline-none transition placeholder:text-muted/70 focus:border-azure focus:ring-4 focus:ring-azure/15";
@@ -29,7 +18,6 @@ export function RegisterInterestForm() {
   const {
     register,
     handleSubmit,
-    setValue,
     setError,
     reset,
     formState: { errors, isSubmitting },
@@ -37,30 +25,6 @@ export function RegisterInterestForm() {
     resolver: zodResolver(registerInterestSchema),
     defaultValues: { fullName: "", email: "", company: "", jobTitle: "", role: "delegate", wantsBrochure: false, message: "", consent: false },
   });
-
-  // Preselect "I am a" from enquiry links. Same-page hash links in Next.js use
-  // pushState (no `hashchange` event), so we also watch link clicks directly.
-  useEffect(() => {
-    const apply = (hash: string) => {
-      const v = rolesFromHash(hash);
-      if (!v) return;
-      setValue("role", v.role);
-      setValue("wantsBrochure", v.wantsBrochure);
-      setResult(null);
-    };
-    apply(window.location.hash);
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement | null)?.closest?.("a");
-      if (a && a.hash.startsWith(HASH_PREFIX) && a.pathname === window.location.pathname) apply(a.hash);
-    };
-    const onHash = () => apply(window.location.hash);
-    document.addEventListener("click", onClick, true);
-    window.addEventListener("hashchange", onHash);
-    return () => {
-      document.removeEventListener("click", onClick, true);
-      window.removeEventListener("hashchange", onHash);
-    };
-  }, [setValue]);
 
   const onSubmit = handleSubmit(async (values) => {
     setResult(null);

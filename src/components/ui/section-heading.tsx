@@ -25,7 +25,7 @@ export function SectionHeading({ eyebrow, title, description, align = "left", to
       {eyebrow && (
         <p
           className={cn(
-            "mb-4 inline-flex items-center gap-2.5 font-display text-xs font-bold uppercase tracking-[0.2em] sm:text-[0.8rem]",
+            "mb-3 inline-flex items-center gap-2.5 font-display text-xs font-bold uppercase tracking-[0.2em] sm:text-[0.8rem]",
             light ? "text-saffron-400" : "text-saffron-600",
           )}
         >
@@ -35,14 +35,14 @@ export function SectionHeading({ eyebrow, title, description, align = "left", to
       )}
       <Tag
         className={cn(
-          "text-3xl leading-[1.1] font-bold sm:text-4xl lg:text-[2.85rem]",
+          "text-[1.75rem] leading-[1.15] font-bold sm:text-3xl lg:text-[2.4rem]",
           light ? "text-white" : "text-gradient",
         )}
       >
         {title}
       </Tag>
       {description && (
-        <p className={cn("mt-5 text-base leading-relaxed sm:text-lg", light ? "text-white/80" : "text-body", align === "center" && "mx-auto")}>
+        <p className={cn("mt-4 text-base leading-relaxed sm:text-lg", light ? "text-white/80" : "text-body", align === "center" && "mx-auto")}>
           {description}
         </p>
       )}

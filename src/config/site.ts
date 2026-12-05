@@ -22,18 +22,36 @@ export const SITE = {
 
 export const EVENT = {
   /** ISO start used by the countdown. Local Bengaluru time (IST, UTC+05:30). */
-  startsAt: "2027-06-08T09:00:00+05:30",
-  dates: "8-9 June 2027",
-  datesLong: "08 - 09 June 2027",
+  startsAt: "2027-05-11T09:00:00+05:30",
+  /** Calendar dates for structured data (schema.org). */
+  startDate: "2027-05-11",
+  endDate: "2027-05-12",
+  dates: "11–12 May 2027",
+  datesLong: "11–12 May 2027",
   city: "Bengaluru, India",
+  /** Footer shows the location only (no venue) for now. */
+  location: "Bengaluru",
   venue: null as string | null, // TODO: confirm venue name
   format: "Conference, expo and VIP networking dinner",
 } as const;
 
-export const CONTACT = {
-  email: null as string | null, // TODO: confirm public contact email
-  phone: null as string | null, // TODO: confirm public phone number
-  whatsapp: null as string | null, // TODO: confirm WhatsApp number, digits only e.g. "919800000000"
+/** "Get in touch" contacts, shown in the footer on every page and on the contact page. */
+export const CONTACTS: { label: string; email: string; phone?: string }[] = [
+  { label: "For Sponsor enquiry", email: "Mohammed@aayera.com", phone: "7006705249" },
+  { label: "For speaking & delegate enquiry", email: "Obair@aayera.com" },
+  { label: "For exhibiting enquiry", email: "Samir@aayera.com", phone: "7006394629" },
+];
+
+/**
+ * The GCC Inner Circle dinner. Update `remaining` as reservations are
+ * confirmed: the seat counter on the Inner Circle page reads from here.
+ */
+export const INNER_CIRCLE = {
+  date: "11 May 2027",
+  dayLabel: "First Day of the Show",
+  location: "Bengaluru",
+  capacity: 120,
+  remaining: 93,
 } as const;
 
 /** Social profiles. Leave href empty to hide a network everywhere it is rendered. */

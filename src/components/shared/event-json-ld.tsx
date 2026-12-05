@@ -7,8 +7,8 @@ export function EventJsonLd() {
     "@type": "BusinessEvent",
     name: `${SITE.name} ${SITE.edition}`,
     description: SITE.description,
-    startDate: "2027-06-08",
-    endDate: "2027-06-09",
+    startDate: EVENT.startDate,
+    endDate: EVENT.endDate,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {

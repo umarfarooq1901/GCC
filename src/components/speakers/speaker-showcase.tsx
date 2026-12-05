@@ -13,13 +13,13 @@ export function SpeakerGrid({ speakers }: { speakers: Speaker[] }) {
   return (
     <>
       {/* Flex-wrap rather than grid so an incomplete last row sits centred. */}
-      <RevealGroup className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7">
+      <RevealGroup className="flex flex-wrap justify-center gap-4 sm:gap-5">
         {speakers.map((s, i) => (
           <RevealItem
             key={s.slug}
-            className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.3125rem)]"
+            className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.834rem)] lg:w-[calc(25%-0.9375rem)] xl:w-[calc(20%-1rem)]"
           >
-            <SpeakerCard speaker={s} onOpen={() => setActive(i)} sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw" />
+            <SpeakerCard speaker={s} onOpen={() => setActive(i)} sizes="(min-width: 1280px) 240px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" />
           </RevealItem>
         ))}
       </RevealGroup>
@@ -28,21 +28,22 @@ export function SpeakerGrid({ speakers }: { speakers: Speaker[] }) {
   );
 }
 
-/** Auto-scrolling speaker strip for the home page. Pauses on hover. */
+/** Auto-scrolling compact speaker strip for the home page. Pauses on hover. */
 export function SpeakerMarquee({ speakers }: { speakers: Speaker[] }) {
   const [active, setActive] = useState<number | null>(null);
   return (
     <>
-      <Marquee duration={speakers.length * 6} className="py-6" itemsClassName="items-stretch gap-6 pr-6">
+      <Marquee duration={speakers.length * 5} className="py-4" itemsClassName="items-stretch gap-4 pr-4">
         {(isClone) =>
           speakers.map((s, i) => (
             <SpeakerCard
               key={s.slug}
               speaker={s}
+              size="sm"
               onOpen={() => setActive(i)}
-              sizes="288px"
+              sizes="192px"
               tabIndex={isClone ? -1 : undefined}
-              className="w-60 shrink-0 sm:w-72"
+              className="w-40 shrink-0 sm:w-48"
             />
           ))
         }

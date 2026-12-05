@@ -2,9 +2,11 @@
 
 import { z } from "zod";
 import {
+  enquirySchema,
   newsletterSchema,
   registerInterestSchema,
   type ActionResult,
+  type EnquiryInput,
   type NewsletterInput,
   type RegisterInterestInput,
 } from "@/lib/validations/forms";
@@ -26,6 +28,17 @@ export async function submitRegisterInterest(input: RegisterInterestInput): Prom
 
   const first = parsed.data.fullName.split(" ")[0];
   return { ok: true, message: `Thanks ${first}, we've got your details. Someone from our team will be in touch shortly.` };
+}
+
+/** Enquiry forms. The client shows its own page-specific confirmation text on success. */
+export async function submitEnquiry(input: EnquiryInput): Promise<ActionResult> {
+  const parsed = enquirySchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, message: "Please check the highlighted fields.", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+  }
+
+  console.info(`[enquiry:${parsed.data.kind}]`, { ...parsed.data, receivedAt: new Date().toISOString() });
+  return { ok: true, message: "" };
 }
 
 export async function subscribeNewsletter(input: NewsletterInput): Promise<ActionResult> {

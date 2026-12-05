@@ -13,72 +13,37 @@ export interface NavItem {
 
 const link = (key: keyof typeof ROUTES): NavLink => ({ label: ROUTES[key].title, href: ROUTES[key].path });
 
-/** Main navigation: mirrors the reference site's structure item for item. */
+/** Main navigation, following the tab structure in the content brief. */
 export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: ROUTES.home.path },
   { label: "About", href: ROUTES.about.path },
   {
     label: "Exhibition",
-    children: [
-      link("whyExhibit"),
-      link("exhibitors"),
-      link("previousExhibitors"),
-      { label: "Exhibitor Enquiry", href: interestLink("exhibitor") },
-      { label: "Request Brochure", href: interestLink("brochure") },
-    ],
+    children: [link("whyExhibit"), link("exhibitors"), link("exhibitorEnquiry")],
   },
   {
     label: "Conference",
-    children: [
-      link("conference"),
-      link("participants"),
-      link("speakers"),
-      link("agenda"),
-      link("previousParticipants"),
-      link("previousSpeakers"),
-      { label: "Speaker Enquiry", href: interestLink("speaker") },
-    ],
+    children: [link("conference"), link("speakers"), link("conferencePartners"), link("speakerEnquiry")],
   },
   {
     label: "Sponsors",
-    children: [
-      link("sponsors"),
-      link("previousSponsors"),
-      { label: "Sponsorship Enquiry", href: interestLink("sponsor") },
-    ],
+    children: [link("whySponsor"), link("sponsors"), link("sponsorshipEnquiry")],
   },
+  { label: ROUTES.innerCircle.title, href: ROUTES.innerCircle.path },
+  { label: ROUTES.gccConnect.title, href: ROUTES.gccConnect.path },
   {
     label: "Partners",
-    children: [
-      link("partners"),
-      link("mediaPartners"),
-      link("previousPartners"),
-      link("previousMediaPartners"),
-      { label: "Partnership Enquiry", href: interestLink("partner") },
-    ],
+    children: [link("mediaPartners"), link("industryPartners")],
   },
-  { label: "News & Blog", href: ROUTES.news.path },
   { label: "Get In Touch", href: ROUTES.contact.path },
 ];
 
-/** Footer columns: same grouping as the reference site's footer. */
+/** Footer link columns. News & Insights lives here rather than in the main nav. */
 export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
-  {
-    title: "Exhibition",
-    links: [link("whyExhibit"), link("exhibitors"), { label: "Exhibitor Enquiry", href: interestLink("exhibitor") }, { label: "Request Brochure", href: interestLink("brochure") }],
-  },
-  {
-    title: "Conference",
-    links: [link("conference"), link("speakers"), link("participants"), { label: "Speaker Enquiry", href: interestLink("speaker") }],
-  },
-  {
-    title: "Sponsors",
-    links: [link("sponsors"), link("previousSponsors"), { label: "Sponsorship Enquiry", href: interestLink("sponsor") }],
-  },
-  {
-    title: "Partners",
-    links: [link("mediaPartners"), link("previousMediaPartners"), { label: "Partnership Enquiry", href: interestLink("partner") }],
-  },
+  { title: "Exhibition", links: [link("whyExhibit"), link("exhibitors"), link("exhibitorEnquiry")] },
+  { title: "Conference", links: [link("conference"), link("speakers"), link("conferencePartners"), link("speakerEnquiry")] },
+  { title: "Sponsors", links: [link("whySponsor"), link("sponsors"), link("sponsorshipEnquiry")] },
+  { title: "Explore", links: [link("about"), link("innerCircle"), link("gccConnect"), link("mediaPartners"), link("industryPartners"), link("news")] },
 ];
 
 export const LEGAL_LINKS: NavLink[] = [link("privacy"), link("terms"), link("cookies")];

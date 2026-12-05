@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Sans, Montserrat } from "next/font/google";
-import { SITE } from "@/config/site";
+import { EVENT, SITE } from "@/config/site";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { SocialRail } from "@/components/layout/social-rail";
@@ -13,7 +13,7 @@ const fira = Fira_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} ${SITE.edition} | Bengaluru, 8-9 June 2027`, template: `%s | ${SITE.name} ${SITE.edition}` },
+  title: { default: `${SITE.name} ${SITE.edition} | ${EVENT.location}, ${EVENT.dates}`, template: `%s | ${SITE.name} ${SITE.edition}` },
   description: SITE.description,
   keywords: [...SITE.keywords],
   applicationName: SITE.name,

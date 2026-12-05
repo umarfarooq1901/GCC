@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { Building2, CalendarDays, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
-import type { Speaker } from "@/content/speakers";
+import { portraitStyle, type Speaker } from "@/content/speakers";
 import { EVENT } from "@/config/site";
 import { interestLink } from "@/config/routes";
 import { ButtonLink } from "@/components/ui/button";
@@ -84,8 +84,8 @@ export function SpeakerModal({ speakers, index, onClose, onNavigate }: SpeakerMo
               src={speaker.image}
               alt={`Portrait of ${speaker.name}`}
               fill
-              sizes="(min-width: 768px) 440px, 100vw"
-              style={{ objectPosition: speaker.focus ?? "50% 20%" }}
+              sizes={speaker.zoom ? "1200px" : "(min-width: 768px) 440px, 100vw"}
+              style={portraitStyle(speaker)}
               className="object-cover"
             />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy/20 to-transparent" />

@@ -75,7 +75,7 @@ export function SiteHeader() {
                     href={item.href!}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "inline-flex h-11 items-center px-3.5 text-[0.92rem] tracking-wide transition-colors xl:px-4",
+                      "inline-flex h-11 items-center px-2.5 text-[0.9rem] tracking-wide whitespace-nowrap transition-colors xl:px-3.5",
                       isActive(item.href) ? "text-saffron-400" : "text-white hover:text-saffron-400",
                     )}
                   >

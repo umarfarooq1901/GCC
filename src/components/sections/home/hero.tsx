@@ -39,17 +39,14 @@ export function Hero() {
           <p className="mt-8 font-display text-sm font-bold tracking-[0.28em] text-saffron-400 uppercase">{HERO.kicker}</p>
         </Reveal>
         <Reveal delay={0.14}>
-          <h1 id="hero-title" className="mx-auto mt-4 max-w-5xl font-display text-[2.35rem] leading-[1.06] font-extrabold text-white sm:text-5xl lg:text-[4.1rem]">
+          <h1 id="hero-title" className="mx-auto mt-4 max-w-4xl font-display text-[2.2rem] leading-[1.08] font-extrabold text-white sm:text-5xl lg:text-[3.5rem]">
             {HERO.title}
           </h1>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-6 max-w-3xl font-sans text-xl text-white/95 italic sm:text-2xl">{HERO.tagline}</p>
+          <p className="mx-auto mt-5 max-w-3xl font-sans text-lg text-white/90 italic sm:text-xl">{HERO.tagline}</p>
         </Reveal>
-        <Reveal delay={0.26}>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">{HERO.intro}</p>
-        </Reveal>
-        <Reveal delay={0.32} className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+        <Reveal delay={0.28} className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
           {HERO.ctas.map((c) => (
             <ButtonLink key={c.label} href={c.href} variant={c.variant} size="lg" className="w-full sm:w-auto sm:min-w-44">
               {c.label}

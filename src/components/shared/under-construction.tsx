@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHero } from "@/components/shared/page-hero";
 
-const QUICK_LINKS: RouteKey[] = ["whyExhibit", "conference", "sponsors", "partners"];
+const QUICK_LINKS: RouteKey[] = ["whyExhibit", "conference", "whySponsor", "innerCircle"];
 
 /**
  * Shared placeholder for pages that are not built yet. Replace a page's
@@ -19,7 +19,7 @@ export function UnderConstruction({ routeKey }: { routeKey: RouteKey }) {
     <>
       <PageHero routeKey={routeKey} />
 
-      <section className="relative -mt-14 pb-10">
+      <section className="relative -mt-12 pb-10">
         <Container>
           <Reveal className="relative overflow-hidden rounded-[1.75rem] border border-line bg-white p-8 shadow-[0_40px_90px_-50px_rgba(10,33,76,0.6)] sm:p-12">
             <span aria-hidden className="bg-tricolor absolute inset-x-0 top-0 h-1" />

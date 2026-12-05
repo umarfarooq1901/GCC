@@ -69,7 +69,7 @@ export function NavDropdown({ item, active, activeHref }: NavDropdownProps) {
         aria-controls={panelId}
         onClick={() => setOpen(true)}
         className={cn(
-          "inline-flex h-11 items-center gap-1 px-3.5 text-[0.92rem] font-normal tracking-wide transition-colors xl:px-4",
+          "inline-flex h-11 items-center gap-1 px-2.5 text-[0.9rem] font-normal tracking-wide whitespace-nowrap transition-colors xl:px-3.5",
           active || open ? "text-saffron-400" : "text-white hover:text-saffron-400",
         )}
       >

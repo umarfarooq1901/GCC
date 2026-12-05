@@ -11,6 +11,9 @@ const VARIANTS = {
   outline: "border-2 border-navy/80 text-navy hover:bg-navy hover:text-white",
   "outline-light": "border-2 border-white/80 text-white hover:bg-white hover:text-navy",
   ghost: "text-navy hover:text-saffron-600",
+  /** Premium gold, used on The GCC Inner Circle page. */
+  gold: "bg-gold-gradient text-navy-950 ring-1 ring-gold-400/70 shadow-[0_10px_30px_-12px_rgba(201,164,92,0.7)] hover:brightness-110",
+  "outline-gold": "border border-gold/70 text-gold-400 hover:bg-gold hover:text-navy-950",
 } as const;
 
 const SIZES = {

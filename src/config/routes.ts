@@ -17,40 +17,36 @@ export interface RouteEntry {
 
 export const ROUTES = {
   home: { path: "/", title: "Home", description: "India GCC Show 2027, Bengaluru.", status: "live" },
-  about: { path: "/about", title: "About", description: "Who we are and why India GCC Show exists.", status: "building" },
+  about: { path: "/about", title: "About", description: "Connecting the Global GCC Ecosystem.", status: "live" },
 
   // Exhibition
-  whyExhibit: { path: "/exhibition/why-exhibit", title: "Why Exhibit?", section: "Exhibition", description: "Meet GCC decision makers on the expo floor.", status: "building" },
-  exhibitors: { path: "/exhibition/exhibitors", title: "2027 Exhibitors", section: "Exhibition", description: "Companies exhibiting at India GCC Show 2027.", status: "building" },
-  previousExhibitors: { path: "/exhibition/previous-exhibitors", title: "Previous Exhibitors", section: "Exhibition", description: "Companies that have exhibited with us before.", status: "building" },
-  exhibitorEnquiry: { path: "/exhibition/exhibitor-enquiry", title: "Exhibitor Enquiry", section: "Exhibition", description: "Ask about stands and pavilions.", status: "building" },
-  brochure: { path: "/exhibition/brochure", title: "Request Brochure", section: "Exhibition", description: "Get the India GCC Show 2027 brochure.", status: "building" },
+  whyExhibit: { path: "/exhibition/why-exhibit", title: "Why Exhibit", section: "Exhibition", description: "Showcase your solutions, connect with GCC leaders and create business opportunities.", status: "live" },
+  exhibitors: { path: "/exhibition/exhibitors", title: "Exhibitors", section: "Exhibition", description: "Organisations participating at India GCC Show 2027.", status: "live" },
+  exhibitorEnquiry: { path: "/exhibition/exhibitor-enquiry", title: "Exhibitor Enquiry", section: "Exhibition", description: "Become an exhibitor at India GCC Show 2027.", status: "live" },
 
   // Conference
-  conference: { path: "/conference", title: "About Conference", section: "Conference", description: "Keynotes, CXO panels and executive interviews.", status: "building" },
-  participants: { path: "/conference/participants", title: "2027 Participants", section: "Conference", description: "Organisations taking part in 2027.", status: "building" },
-  speakers: { path: "/conference/speakers", title: "2027 Speakers", section: "Conference", description: "Meet the GCC heads and global executives speaking at India GCC Show 2027 in Bengaluru.", status: "live" },
-  agenda: { path: "/conference/agenda", title: "2027 Agenda", section: "Conference", description: "The two-day programme.", status: "building" },
-  previousParticipants: { path: "/conference/previous-participants", title: "Previous Participants", section: "Conference", description: "Organisations that have taken part before.", status: "building" },
-  previousSpeakers: { path: "/conference/previous-speakers", title: "Previous Speakers", section: "Conference", description: "Speakers from earlier editions.", status: "building" },
-  speakerEnquiry: { path: "/conference/speaker-enquiry", title: "Speaker Enquiry", section: "Conference", description: "Nominate a leader to speak.", status: "building" },
+  conference: { path: "/conference", title: "About the Conference", section: "Conference", description: "Where GCC leaders discuss the future of global business.", status: "live" },
+  speakers: { path: "/conference/speakers", title: "Speakers", section: "Conference", description: "Voices shaping the future of Global Capability Centres.", status: "live" },
+  conferencePartners: { path: "/conference/partners", title: "Partners", section: "Conference", description: "Building stronger connections. Driving industry collaboration.", status: "live" },
+  speakerEnquiry: { path: "/conference/speaker-enquiry", title: "Speaker Inquiry", section: "Conference", description: "Share your expertise. Shape the conversation.", status: "live" },
 
   // Sponsors
-  sponsors: { path: "/sponsors", title: "2027 Sponsors", section: "Sponsors", description: "Sponsors of India GCC Show 2027.", status: "building" },
-  previousSponsors: { path: "/sponsors/previous-sponsors", title: "Previous Sponsors", section: "Sponsors", description: "Sponsors from earlier editions.", status: "building" },
-  sponsorshipEnquiry: { path: "/sponsors/sponsorship-enquiry", title: "Sponsorship Enquiry", section: "Sponsors", description: "Keynote, session and VIP dinner opportunities.", status: "building" },
+  whySponsor: { path: "/sponsors/why-sponsor", title: "Why Sponsor", section: "Sponsors", description: "Put your brand at the centre of the GCC ecosystem.", status: "live" },
+  sponsors: { path: "/sponsors", title: "Sponsors", section: "Sponsors", description: "Recognising the organisations driving the GCC ecosystem.", status: "live" },
+  sponsorshipEnquiry: { path: "/sponsors/sponsorship-enquiry", title: "Sponsorship Enquiry", section: "Sponsors", description: "Become a sponsor at India GCC Show 2027.", status: "live" },
+
+  // Programmes
+  innerCircle: { path: "/gcc-inner-circle", title: "The GCC Inner Circle", description: "An exclusive first-day networking dinner presented by India GCC Show 2027.", status: "live" },
+  gccConnect: { path: "/gcc-connect", title: "GCC Connect", description: "A dedicated hosted buyer and business matchmaking programme.", status: "live" },
 
   // Partners
-  partners: { path: "/partners", title: "Partners", section: "Partners", description: "Our event partners.", status: "building" },
-  mediaPartners: { path: "/partners/media-partners", title: "Media Partners", section: "Partners", description: "Media partners for 2027.", status: "building" },
-  previousPartners: { path: "/partners/previous-partners", title: "Previous Partners", section: "Partners", description: "Partners from earlier editions.", status: "building" },
-  previousMediaPartners: { path: "/partners/previous-media-partners", title: "Previous Media Partners", section: "Partners", description: "Media partners from earlier editions.", status: "building" },
-  partnershipEnquiry: { path: "/partners/partnership-enquiry", title: "Partnership Enquiry", section: "Partners", description: "Explore a partnership with India GCC Show.", status: "building" },
+  mediaPartners: { path: "/partners/media-partners", title: "Media Partners", section: "Partners", description: "Media partners supporting India GCC Show 2027.", status: "live" },
+  industryPartners: { path: "/partners/industry-partners", title: "Industry Partners", section: "Partners", description: "Industry organisations and ecosystem partners of India GCC Show 2027.", status: "live" },
 
   // Standalone
-  news: { path: "/news", title: "News & Blog", description: "Updates, interviews and GCC insights.", status: "building" },
-  contact: { path: "/contact", title: "Get In Touch", description: "Talk to the India GCC Show team.", status: "building" },
-  register: { path: "/register", title: "Register", description: "Register for India GCC Show 2027.", status: "building" },
+  news: { path: "/news", title: "News & Insights", description: "Stay ahead of the GCC conversation.", status: "live" },
+  contact: { path: "/contact", title: "Get In Touch", description: "Contact the India GCC Show team.", status: "live" },
+  register: { path: "/register", title: "Register", description: "Register for India GCC Show 2027.", status: "live" },
 
   // Legal
   privacy: { path: "/privacy-policy", title: "Privacy Policy", section: "Information", description: "How we handle your data.", status: "building" },
@@ -60,9 +56,11 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES;
 
-/**
- * In-page anchor that opens the Register Interest form on the home page with
- * the "I am a" field preselected. See `register-interest.tsx`.
- */
-export const interestLink = (role: "delegate" | "exhibitor" | "sponsor" | "speaker" | "partner" | "brochure") =>
-  `/#register-${role}`;
+/** Where each "get involved" call to action leads. */
+export const interestLink = (role: "delegate" | "exhibitor" | "sponsor" | "speaker") =>
+  ({
+    delegate: ROUTES.register.path,
+    exhibitor: ROUTES.exhibitorEnquiry.path,
+    sponsor: ROUTES.sponsorshipEnquiry.path,
+    speaker: ROUTES.speakerEnquiry.path,
+  })[role];

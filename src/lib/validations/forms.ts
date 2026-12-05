@@ -31,6 +31,35 @@ export const registerInterestSchema = z.object({
 
 export type RegisterInterestInput = z.infer<typeof registerInterestSchema>;
 
+/** The enquiry forms on the Exhibition, Conference, Sponsors, Inner Circle and GCC Connect pages. */
+export const ENQUIRY_KINDS = ["exhibitor", "speaker", "sponsor", "inner-circle", "gcc-connect"] as const;
+export type EnquiryKind = (typeof ENQUIRY_KINDS)[number];
+
+export const enquirySchema = z
+  .object({
+    kind: z.enum(ENQUIRY_KINDS),
+    fullName: z.string().trim().min(2, "Please enter your full name").max(120),
+    email: z
+      .string()
+      .trim()
+      .pipe(z.email("Please enter a valid email address"))
+      .refine((v) => !FREE_MAIL.test(v), "Please use your work email"),
+    company: z.string().trim().min(2, "Please enter your organisation").max(160),
+    jobTitle: z.string().trim().min(2, "Please enter your designation").max(160),
+    phone: z.string().trim().max(30),
+    guestCategory: z.string().trim().max(60),
+    message: z.string().trim().max(1000),
+    consent: z.boolean().refine((v) => v, "Please agree so we can contact you"),
+  })
+  .superRefine((v, ctx) => {
+    // The Inner Circle invitation form also asks for a contact number and guest category.
+    if (v.kind !== "inner-circle") return;
+    if (!/^\+?[\d\s()-]{7,20}$/.test(v.phone)) ctx.addIssue({ code: "custom", path: ["phone"], message: "Please enter your contact number" });
+    if (!v.guestCategory) ctx.addIssue({ code: "custom", path: ["guestCategory"], message: "Please choose a guest category" });
+  });
+
+export type EnquiryInput = z.infer<typeof enquirySchema>;
+
 export const newsletterSchema = z.object({
   email: z.string().trim().pipe(z.email("Please enter a valid email address")),
 });

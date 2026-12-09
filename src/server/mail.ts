@@ -1,17 +1,16 @@
-import nodemailer, { type Transporter } from "nodemailer";
+import { Resend } from "resend";
 
 /**
- * Sends form submissions by email over SMTP.
+ * Sends form submissions by email through Resend (https://resend.com).
  *
- * Environment variables (set them in Vercel → Project → Settings → Environment Variables):
- *   SMTP_HOST      e.g. smtp.gmail.com, smtp.office365.com, smtpout.secureserver.net
- *   SMTP_PORT      465 (SSL) or 587 (STARTTLS). Defaults to 465.
- *   SMTP_USER      the mailbox that sends the emails
- *   SMTP_PASS      its password or app password
- *   MAIL_FROM      optional "From" address, defaults to SMTP_USER
- *   ENQUIRY_TO     optional recipient(s), comma separated. Defaults to DEFAULT_RECIPIENT.
+ * Environment variables (Vercel → Project → Settings → Environment Variables):
+ *   RESEND_API_KEY  required. API key from resend.com/api-keys ("Sending access" is enough).
+ *   MAIL_FROM       optional sender, on a domain verified in Resend.
+ *                   Defaults to DEFAULT_FROM.
+ *   ENQUIRY_TO      optional recipient(s), comma separated. Defaults to DEFAULT_RECIPIENT.
  */
 export const DEFAULT_RECIPIENT = "Mohammed@aayera.com";
+const DEFAULT_FROM = "India GCC Show <forms@indiagccshow.com>";
 
 export interface SubmissionEmail {
   /** Category shown at the start of the subject line, e.g. "Sponsorship Enquiry". */
@@ -24,21 +23,13 @@ export interface SubmissionEmail {
   replyTo?: string;
 }
 
-let transporter: Transporter | null = null;
+let client: Resend | null = null;
 
-function getTransporter() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
-  if (!transporter) {
-    const port = Number(SMTP_PORT) || 465;
-    transporter = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port,
-      secure: port === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
-    });
-  }
-  return transporter;
+function getClient() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return null;
+  client ??= new Resend(key);
+  return client;
 }
 
 const escapeHtml = (s: string) =>
@@ -46,7 +37,7 @@ const escapeHtml = (s: string) =>
 
 /**
  * Emails a submission to the team. Returns true when it was sent.
- * Without SMTP settings it logs the submission and returns true in
+ * Without RESEND_API_KEY it logs the submission and returns true in
  * development, but false in production so a lead is never silently lost.
  */
 export async function sendSubmissionEmail({ category, summary, fields, replyTo }: SubmissionEmail): Promise<boolean> {
@@ -69,21 +60,25 @@ export async function sendSubmissionEmail({ category, summary, fields, replyTo }
       </table>
     </div>`;
 
-  const transport = getTransporter();
-  if (!transport) {
-    console.warn(`[mail] SMTP is not configured, ${category} was not emailed.`, { subject, rows });
+  const resend = getClient();
+  if (!resend) {
+    console.warn(`[mail] RESEND_API_KEY is not set, ${category} was not emailed.`, { subject, rows });
     return process.env.NODE_ENV !== "production";
   }
 
   try {
-    await transport.sendMail({
-      from: process.env.MAIL_FROM || process.env.SMTP_USER,
-      to: process.env.ENQUIRY_TO || DEFAULT_RECIPIENT,
+    const { error } = await resend.emails.send({
+      from: process.env.MAIL_FROM || DEFAULT_FROM,
+      to: (process.env.ENQUIRY_TO || DEFAULT_RECIPIENT).split(",").map((s) => s.trim()).filter(Boolean),
       replyTo,
       subject,
       text,
       html,
     });
+    if (error) {
+      console.error(`[mail] Resend rejected ${category}`, error);
+      return false;
+    }
     return true;
   } catch (err) {
     console.error(`[mail] Failed to send ${category}`, err);

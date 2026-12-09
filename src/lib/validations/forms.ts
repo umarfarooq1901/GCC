@@ -60,6 +60,31 @@ export const enquirySchema = z
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;
 
+/** "Grow Your Business" page: sponsorship and exhibition enquiries. */
+export const BUSINESS_ENQUIRY_TYPES = ["Exhibition Enquiry", "Sponsorship Enquiry"] as const;
+export type BusinessEnquiryType = (typeof BUSINESS_ENQUIRY_TYPES)[number];
+
+export const businessEnquirySchema = z.object({
+  fullName: z.string().trim().min(2, "Please enter your full name").max(120),
+  company: z.string().trim().min(2, "Please enter your company name").max(160),
+  jobTitle: z.string().trim().min(2, "Please enter your designation").max(160),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email("Please enter a valid email address"))
+    .refine((v) => !FREE_MAIL.test(v), "Please use your official email address"),
+  phone: z.string().trim().regex(/^\+?[\d\s()-]{7,20}$/, "Please enter your contact number"),
+  website: z
+    .string()
+    .trim()
+    .max(200)
+    .refine((v) => !v || /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(v), "Please enter a valid website"),
+  enquiryType: z.enum(BUSINESS_ENQUIRY_TYPES, { message: "Please choose an enquiry type" }),
+  message: z.string().trim().max(2000),
+});
+
+export type BusinessEnquiryInput = z.infer<typeof businessEnquirySchema>;
+
 export const newsletterSchema = z.object({
   email: z.string().trim().pipe(z.email("Please enter a valid email address")),
 });

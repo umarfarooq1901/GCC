@@ -41,11 +41,17 @@ export const ROUTES = {
 
   // Partners
   mediaPartners: { path: "/partners/media-partners", title: "Media Partners", section: "Partners", description: "Media partners supporting India GCC Show 2027.", status: "live" },
+  supportingPartners: { path: "/partners/supporting-partners", title: "Supporting Partners", section: "Partners", description: "Supporting partners of India GCC Show 2027.", status: "live" },
   industryPartners: { path: "/partners/industry-partners", title: "Industry Partners", section: "Partners", description: "Industry organisations and ecosystem partners of India GCC Show 2027.", status: "live" },
+
+  // Registration
+  bookPass: { path: "/book-your-pass", title: "Book Your Pass", description: "Secure your VIP Delegate Pass for India GCC Show 2027.", status: "live" },
+  growBusiness: { path: "/grow-your-business", title: "Grow Your Business", description: "Sponsorship and exhibition enquiries for India GCC Show 2027.", status: "live" },
 
   // Standalone
   news: { path: "/news", title: "News & Insights", description: "Stay ahead of the GCC conversation.", status: "live" },
   contact: { path: "/contact", title: "Get In Touch", description: "Contact the India GCC Show team.", status: "live" },
+  /** Temporary target of "Book Your VIP Pass" until the delegate payment form is ready (see VIP_PASS.bookingUrl). */
   register: { path: "/register", title: "Register", description: "Register for India GCC Show 2027.", status: "live" },
 
   // Legal
@@ -59,7 +65,7 @@ export type RouteKey = keyof typeof ROUTES;
 /** Where each "get involved" call to action leads. */
 export const interestLink = (role: "delegate" | "exhibitor" | "sponsor" | "speaker") =>
   ({
-    delegate: ROUTES.register.path,
+    delegate: ROUTES.bookPass.path,
     exhibitor: ROUTES.exhibitorEnquiry.path,
     sponsor: ROUTES.sponsorshipEnquiry.path,
     speaker: ROUTES.speakerEnquiry.path,

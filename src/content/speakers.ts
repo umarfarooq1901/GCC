@@ -138,6 +138,34 @@ export const SPEAKERS: Speaker[] = [
     zoom: 2.6,
     zoomOrigin: "50% 26%",
   },
+  {
+    slug: "manjushree-dutta",
+    name: "Manjushree Dutta",
+    role: "Managing Director - Head of Business Strategy, Planning and Governance | India COO",
+    company: "State Street",
+    image: photo("Manjushree Dutta .jpeg"),
+    focus: "50% 10%",
+    zoom: 1.5,
+    zoomOrigin: "50% 12%",
+  },
+  {
+    slug: "mukta-arora",
+    name: "Mukta Arora",
+    role: "Managing Director",
+    company: "Astellas",
+    image: photo("Mukta Arora.jpeg"),
+    focus: "57% 40%",
+    zoom: 1.8,
+    zoomOrigin: "57% 30%",
+  },
+  {
+    slug: "arun-kohli",
+    name: "Arun Kohli",
+    role: "Managing Director, Head of Strategy, Country Operations & Enterprise Architecture - India GCC",
+    company: "First Citizens India",
+    image: photo("Arun Kohli.png"),
+    focus: "47% 30%",
+  },
 ];
 
 /** Inline styles for a speaker portrait: crop position plus optional zoom. */

@@ -36,7 +36,7 @@ export const HERO = {
   title: "Where India's Global Capability Centres meet their partners",
   tagline: "From support to ownership. From cost to capability.",
   ctas: [
-    { label: "Register interest", href: interestLink("delegate"), variant: "cta" },
+    { label: "Book Your Pass", href: interestLink("delegate"), variant: "cta" },
     { label: "Exhibit", href: interestLink("exhibitor"), variant: "white" },
     { label: "Sponsor", href: interestLink("sponsor"), variant: "outline-light" },
   ],

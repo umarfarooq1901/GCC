@@ -120,6 +120,31 @@ export function ComingSoonPanel({ icon: Icon, title, body, children }: { icon: L
   );
 }
 
+/** Partner logos with their bios, one row per partner, inside an OverlapPanel. */
+export function PartnerList({ partners }: { partners: readonly { name: string; logo: string; bio?: readonly string[] }[] }) {
+  return (
+    <OverlapPanel>
+      <RevealGroup className="divide-y divide-line">
+        {partners.map((p) => (
+          <RevealItem key={p.name} className="grid items-center gap-6 py-8 first:pt-0 last:pb-0 md:grid-cols-[15rem_1fr] md:gap-10 lg:grid-cols-[17rem_1fr]">
+            <figure className="group relative mx-auto aspect-square w-56 overflow-hidden rounded-[1.25rem] border border-line bg-white transition-all duration-500 ease-out-soft hover:-translate-y-1 hover:border-saffron/40 hover:shadow-[0_24px_50px_-30px_rgba(10,33,76,0.55)] md:w-full">
+              <span aria-hidden className="bg-tricolor absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
+              <Image src={p.logo} alt={p.name} fill sizes="(min-width: 1024px) 272px, 240px" className="object-contain p-5 sm:p-6" />
+            </figure>
+            {p.bio && (
+              <div className="space-y-4 text-[1.02rem] leading-relaxed">
+                {p.bio.map((para) => (
+                  <p key={para.slice(0, 40)}>{para}</p>
+                ))}
+              </div>
+            )}
+          </RevealItem>
+        ))}
+      </RevealGroup>
+    </OverlapPanel>
+  );
+}
+
 /** Two columns: intro copy on the left, a form on the right. */
 export function EnquiryLayout({ paragraphs, aside, form }: { paragraphs: readonly string[]; aside?: ReactNode; form: ReactNode }) {
   return (

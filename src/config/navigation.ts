@@ -23,8 +23,9 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Conference",
-    children: [link("conference"), link("speakers"), link("conferencePartners"), link("speakerEnquiry")],
+    children: [link("conference"), link("speakerEnquiry")],
   },
+  { label: ROUTES.speakers.title, href: ROUTES.speakers.path },
   {
     label: "Sponsors",
     children: [link("whySponsor"), link("sponsors"), link("sponsorshipEnquiry")],
@@ -33,9 +34,8 @@ export const MAIN_NAV: NavItem[] = [
   { label: ROUTES.gccConnect.title, href: ROUTES.gccConnect.path },
   {
     label: "Partners",
-    children: [link("mediaPartners"), link("industryPartners")],
+    children: [link("mediaPartners"), link("supportingPartners"), link("industryPartners")],
   },
-  { label: "Get In Touch", href: ROUTES.contact.path },
 ];
 
 /** Footer link columns. News & Insights lives here rather than in the main nav. */
@@ -43,9 +43,13 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   { title: "Exhibition", links: [link("whyExhibit"), link("exhibitors"), link("exhibitorEnquiry")] },
   { title: "Conference", links: [link("conference"), link("speakers"), link("conferencePartners"), link("speakerEnquiry")] },
   { title: "Sponsors", links: [link("whySponsor"), link("sponsors"), link("sponsorshipEnquiry")] },
-  { title: "Explore", links: [link("about"), link("innerCircle"), link("gccConnect"), link("mediaPartners"), link("industryPartners"), link("news")] },
+  { title: "Explore", links: [link("about"), link("innerCircle"), link("gccConnect"), link("mediaPartners"), link("supportingPartners"), link("industryPartners"), link("news"), link("contact")] },
 ];
 
 export const LEGAL_LINKS: NavLink[] = [link("privacy"), link("terms"), link("cookies")];
 
-export const REGISTER_CTA: NavLink = { label: "Register", href: interestLink("delegate") };
+/** The two registration buttons in the header and mobile menu. */
+export const HEADER_CTAS = {
+  pass: { label: ROUTES.bookPass.title, href: interestLink("delegate") },
+  business: { label: ROUTES.growBusiness.title, href: ROUTES.growBusiness.path },
+} satisfies Record<string, NavLink>;

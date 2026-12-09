@@ -155,7 +155,7 @@ export function SpeakerModal({ speakers, index, onClose, onNavigate }: SpeakerMo
 
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
               <ButtonLink href={interestLink("delegate")} onClick={onClose}>
-                Register to attend
+                Book Your Pass
               </ButtonLink>
               {speaker.linkedin && (
                 <a

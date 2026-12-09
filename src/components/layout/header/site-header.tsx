@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useState } from "react";
 import { Menu } from "lucide-react";
-import { MAIN_NAV, REGISTER_CTA } from "@/config/navigation";
+import { HEADER_CTAS, MAIN_NAV } from "@/config/navigation";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/shared/logo";
@@ -16,7 +16,7 @@ import { MobileMenu } from "./mobile-menu";
 
 /**
  * Two-tier header, same anatomy as the reference site:
- *  1. White top bar: logo, partner/event strip, Register button.
+ *  1. White top bar: logo, partner/event strip, Book Your Pass and Grow Your Business buttons.
  *  2. Brand-colour nav bar with centred links and dropdowns.
  * Both stay pinned; the top bar tightens up once the page scrolls.
  */
@@ -37,13 +37,16 @@ export function SiteHeader() {
           <Container wide className={cn("flex items-center justify-between gap-6 transition-[padding] duration-300", scrolled ? "py-2.5" : "py-3.5 lg:py-5")}>
             <Logo preload className={cn("transition-[width] duration-300", scrolled && "lg:w-[220px]")} />
 
-            <div className="hidden min-w-0 lg:block">
+            <div className="hidden min-w-0 xl:block">
               <HeaderEventStrip compact={scrolled} />
             </div>
 
             <div className="flex items-center gap-3">
-              <ButtonLink href={REGISTER_CTA.href} size={scrolled ? "sm" : "md"} className="hidden sm:inline-flex lg:px-8">
-                {REGISTER_CTA.label}
+              <ButtonLink href={HEADER_CTAS.pass.href} size={scrolled ? "sm" : "md"} className="hidden sm:inline-flex">
+                {HEADER_CTAS.pass.label}
+              </ButtonLink>
+              <ButtonLink href={HEADER_CTAS.business.href} variant="navy" size={scrolled ? "sm" : "md"} className="hidden md:inline-flex">
+                {HEADER_CTAS.business.label}
               </ButtonLink>
               <button
                 onClick={() => setMobileOpen(true)}

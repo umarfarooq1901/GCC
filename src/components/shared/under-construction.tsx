@@ -36,7 +36,7 @@ export function UnderConstruction({ routeKey }: { routeKey: RouteKey }) {
                   It&apos;ll be ready well ahead of {EVENT.dates} in {EVENT.city.split(",")[0]}. In the meantime, register your interest and we&apos;ll keep you posted as new pages and announcements go live.
                 </p>
                 <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                  <ButtonLink href={interestLink("delegate")} size="lg">Register interest</ButtonLink>
+                  <ButtonLink href={interestLink("delegate")} size="lg">Book Your Pass</ButtonLink>
                   <ButtonLink href="/" variant="outline" size="lg" arrow={false}>Back to home</ButtonLink>
                 </div>
               </div>

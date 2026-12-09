@@ -189,10 +189,55 @@ export const MEDIA_PARTNERS_PAGE = {
   body: "Stay tuned as we announce our media partners supporting India GCC Show 2027.",
 } as const;
 
+export const SUPPORTING_PARTNERS_PAGE = {
+  headline: "Our Supporting Partners",
+} as const;
+
 export const INDUSTRY_PARTNERS_PAGE = {
   headline: "Our Industry Partners",
   title: "Updates Coming Soon!",
   body: "We are working with leading industry organisations and ecosystem partners. Check back soon for announcements.",
+} as const;
+
+/* ---------------------------------------------------------- Book Your Pass */
+export const BOOK_PASS_PAGE = {
+  headline: "Secure Your VIP Delegate Pass",
+  description:
+    "Be part of India GCC Show 2027 and connect with GCC leaders, enterprise decision-makers, technology innovators and industry experts.",
+} as const;
+
+export const VIP_PASS = {
+  name: "VIP Delegate Pass",
+  price: "$65",
+  benefitsTitle: "Pass Benefits",
+  benefits: [
+    "Two-day full access to conference and exhibition.",
+    "Welcome drinks and lunch.",
+    "Full access to the event app.",
+    "Delegate kit.",
+    "Fast-track entry to the venue.",
+    "Access to networking lounge.",
+    "Access to meeting rooms.",
+    "Logo promotion in the event magazine.",
+  ],
+  cta: "Book Your VIP Pass",
+  /**
+   * Where "Book Your VIP Pass" leads. Replace with the delegate registration
+   * and payment form link once it is ready; until then it opens the delegate
+   * registration form on /register.
+   */
+  bookingUrl: "/register",
+} as const;
+
+/* ------------------------------------------------------ Grow Your Business */
+export const GROW_BUSINESS_PAGE = {
+  headline: "Grow Your Business. Connect with the GCC Ecosystem.",
+  paragraphs: [
+    "Looking to showcase your solutions, strengthen your brand presence or connect with leading GCC decision-makers?",
+    "Explore sponsorship and exhibition opportunities at India GCC Show 2027. Tell us about your business objectives and our team will help you identify the right opportunity.",
+  ],
+  submit: "Submit Enquiry",
+  confirmation: "Thank you for your interest in India GCC Show 2027. Our team will get in touch with you shortly.",
 } as const;
 
 /* ------------------------------------------------------- News & Insights */

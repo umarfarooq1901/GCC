@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { CalendarDays, Hourglass, MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import { EVENT, HEADER_PARTNERS } from "@/config/site";
-import { useCountdown } from "@/hooks/use-countdown";
 import { cn } from "@/lib/utils";
 
 /**
  * Middle slot of the top bar. The reference site uses it for "Hosted By" /
  * "Title Sponsor" logos. Until our partners are confirmed (HEADER_PARTNERS is
- * empty) it shows the key event facts and a live countdown instead.
+ * empty) it shows the key event facts instead. (The countdown was removed for
+ * now; `useCountdown` in hooks/use-countdown.ts is kept for when it returns.)
  */
 export function HeaderEventStrip({ compact }: { compact: boolean }) {
   if (HEADER_PARTNERS.length > 0) return <PartnerStrip compact={compact} />;
@@ -17,15 +17,9 @@ export function HeaderEventStrip({ compact }: { compact: boolean }) {
 }
 
 function EventFacts({ compact }: { compact: boolean }) {
-  const t = useCountdown(EVENT.startsAt, 30_000);
   const items = [
     { icon: CalendarDays, label: "Dates", value: EVENT.dates },
     { icon: MapPin, label: "Location", value: EVENT.city },
-    {
-      icon: Hourglass,
-      label: "Countdown",
-      value: t ? (t.done ? "Happening now" : `${t.days} days ${t.hours} hrs to go`) : " ",
-    },
   ];
   return (
     <ul className="flex items-center divide-x divide-line">

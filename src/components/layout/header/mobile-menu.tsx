@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { CalendarDays, ChevronDown, MapPin, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { MAIN_NAV, REGISTER_CTA } from "@/config/navigation";
+import { HEADER_CTAS, MAIN_NAV } from "@/config/navigation";
 import { EVENT, SOCIAL_LINKS } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/shared/logo";
@@ -148,9 +148,12 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
               })}
             </ul>
 
-            <div className="space-y-4 border-t border-line p-5">
-              <ButtonLink href={REGISTER_CTA.href} onNavigate={onClose} onClick={onClose} size="lg" className="w-full">
-                Register your interest
+            <div className="space-y-3 border-t border-line p-5">
+              <ButtonLink href={HEADER_CTAS.pass.href} onNavigate={onClose} onClick={onClose} size="lg" className="w-full">
+                {HEADER_CTAS.pass.label}
+              </ButtonLink>
+              <ButtonLink href={HEADER_CTAS.business.href} onNavigate={onClose} onClick={onClose} variant="navy" size="lg" className="w-full">
+                {HEADER_CTAS.business.label}
               </ButtonLink>
               {socials.length > 0 && (
                 <div className="flex justify-center gap-3">

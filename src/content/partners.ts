@@ -15,6 +15,21 @@ export const MEDIA_PARTNERS: Partner[] = [
       "Pharma-Post — Connecting Pharma Organizations with Technology and Service Providers.",
     ],
   },
+  {
+    name: "siliconindia",
+    logo: "/assets/media partners/Siliconindia-logo.png",
+    bio: [
+      "siliconindia publishes exclusive and authentic content through stories of burgeoning entrepreneurs, outstanding technologists, and accomplished CXOs, along with business analysis, leading technology trends, and opinions. Having procured the wisdom and augmented the insights on various verticals, besides technology, siliconindia over the years has branched into sectors ranging from Enterprise Services to Healthcare, Education, Consultants, Real Estate, Lifestyle, and Startups.",
+    ],
+  },
+  {
+    name: "Bharat CXO",
+    logo: "/assets/media partners/bharatcxo_logo.jpg.jpeg",
+    bio: [
+      "Bharat CXO is India’s leading platform for personal branding of senior corporate leaders, CIOs, CFOs, COOs, CHROs, CISOs, and other CXOs who shape the economy. Our tagline says it all: “From Boardroom to Brand We Make CXOs Shine.”",
+      "We specialize in transforming influential professionals into impactful personal brands through strategic media, storytelling, and leadership positioning. From creating compelling digital presence to curating thought leadership, our mission is to elevate CXOs beyond titles and into the public spotlight.",
+    ],
+  },
 ];
 
 export const SUPPORTING_PARTNERS: Partner[] = [

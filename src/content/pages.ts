@@ -208,7 +208,7 @@ export const BOOK_PASS_PAGE = {
 
 export const VIP_PASS = {
   name: "VIP Delegate Pass",
-  price: "$65",
+  price: "$49",
   benefitsTitle: "Pass Benefits",
   benefits: [
     "Two-day full access to conference and exhibition.",

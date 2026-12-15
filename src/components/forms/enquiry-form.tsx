@@ -123,9 +123,17 @@ export function EnquiryForm({ kind, submitLabel, closingText, guestCategories = 
                 </Field>
               </>
             ) : (
-              <Field dark={dark} label="Message (optional)" id={id("msg")} error={errors.message?.message} className="sm:col-span-2">
-                <textarea id={id("msg")} rows={3} className={cn(input(false), "h-auto resize-none py-3")} {...register("message")} />
-              </Field>
+              <>
+                {/* Sponsorship Enquiry also asks for a phone number. */}
+                {kind === "sponsor" && (
+                  <Field dark={dark} label="Phone Number" id={id("phone")} error={errors.phone?.message} className="sm:col-span-2">
+                    <input id={id("phone")} type="tel" autoComplete="tel" placeholder="Phone number" className={input(!!errors.phone)} {...register("phone")} />
+                  </Field>
+                )}
+                <Field dark={dark} label="Message (optional)" id={id("msg")} error={errors.message?.message} className="sm:col-span-2">
+                  <textarea id={id("msg")} rows={3} className={cn(input(false), "h-auto resize-none py-3")} {...register("message")} />
+                </Field>
+              </>
             )}
 
             <div className="sm:col-span-2">

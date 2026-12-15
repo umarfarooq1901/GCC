@@ -52,6 +52,10 @@ export const enquirySchema = z
     consent: z.boolean().refine((v) => v, "Please agree so we can contact you"),
   })
   .superRefine((v, ctx) => {
+    // The Sponsorship Enquiry form also asks for a phone number.
+    if (v.kind === "sponsor" && !/^\+?[\d\s()-]{7,20}$/.test(v.phone)) {
+      ctx.addIssue({ code: "custom", path: ["phone"], message: "Please enter your phone number" });
+    }
     // The Inner Circle invitation form also asks for a contact number and guest category.
     if (v.kind !== "inner-circle") return;
     if (!/^\+?[\d\s()-]{7,20}$/.test(v.phone)) ctx.addIssue({ code: "custom", path: ["phone"], message: "Please enter your contact number" });

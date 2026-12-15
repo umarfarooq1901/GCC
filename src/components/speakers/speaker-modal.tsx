@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
-import { Building2, CalendarDays, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
+import { Building2, CalendarDays, ChevronLeft, ChevronRight, Globe, MapPin, X } from "lucide-react";
 import { portraitStyle, type Speaker } from "@/content/speakers";
 import { EVENT } from "@/config/site";
 import { interestLink } from "@/config/routes";
@@ -166,6 +166,17 @@ export function SpeakerModal({ speakers, index, onClose, onNavigate }: SpeakerMo
                   className="grid size-12 place-items-center rounded-xl border-2 border-line text-navy transition hover:border-navy hover:bg-navy hover:text-white"
                 >
                   <SocialIcon network="linkedin" className="size-5" />
+                </a>
+              )}
+              {speaker.website && (
+                <a
+                  href={speaker.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border-2 border-line px-4 text-sm font-semibold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
+                >
+                  <Globe className="size-4" />
+                  {speaker.website.replace(/^https?:\/\//, "")}
                 </a>
               )}
             </div>

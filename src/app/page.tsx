@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/home/hero";
 import { Speakers } from "@/components/sections/home/speakers";
+import { Participants } from "@/components/sections/home/participants";
 import { AboutIntro } from "@/components/sections/home/about-intro";
 import { Highlights } from "@/components/sections/home/highlights";
 import { FocusSectors } from "@/components/sections/home/focus-sectors";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <EventJsonLd />
       <Hero />
       <Speakers />
+      <Participants />
       <AboutIntro />
       <Highlights />
       <FocusSectors />

@@ -23,7 +23,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     label: "Conference",
-    children: [link("conference"), link("speakerEnquiry")],
+    children: [link("conference"), link("participants"), link("speakerEnquiry")],
   },
   { label: ROUTES.speakers.title, href: ROUTES.speakers.path },
   {
@@ -41,7 +41,7 @@ export const MAIN_NAV: NavItem[] = [
 /** Footer link columns. News & Insights lives here rather than in the main nav. */
 export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   { title: "Exhibition", links: [link("whyExhibit"), link("exhibitors"), link("exhibitorEnquiry")] },
-  { title: "Conference", links: [link("conference"), link("speakers"), link("conferencePartners"), link("speakerEnquiry")] },
+  { title: "Conference", links: [link("conference"), link("speakers"), link("participants"), link("conferencePartners"), link("speakerEnquiry")] },
   { title: "Sponsors", links: [link("whySponsor"), link("sponsors"), link("sponsorshipEnquiry")] },
   { title: "Explore", links: [link("about"), link("innerCircle"), link("gccConnect"), link("mediaPartners"), link("supportingPartners"), link("industryPartners"), link("news"), link("contact")] },
 ];

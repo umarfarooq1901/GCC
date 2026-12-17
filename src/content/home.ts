@@ -50,6 +50,13 @@ export const SPEAKERS_INTRO = {
   cta: { label: "View all speakers", href: ROUTES.speakers.path },
 } as const;
 
+/* ----------------------------------------------------------- Participants */
+export const PARTICIPANTS_INTRO = {
+  eyebrow: "Participants",
+  title: "Participating Organisations",
+  cta: { label: "View all participants", href: ROUTES.participants.path },
+} as const;
+
 /* ------------------------------------------------------------ About intro */
 export const ABOUT_INTRO = {
   eyebrow: "About the show",

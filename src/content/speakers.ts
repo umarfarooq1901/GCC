@@ -200,6 +200,14 @@ export const SPEAKERS: Speaker[] = [
       "Earlier in his career, Ayush was a bilingual Multimedia Journalist with global broadcasters including BBC World News and CNN News18.",
     ],
   },
+  {
+    slug: "nitin-srivastava",
+    name: "Nitin Srivastava",
+    role: "Global Head of Data & Analytics and India Site Leader",
+    company: "Dr Martens",
+    image: photo("Nitin Srivastava.jpeg"),
+    focus: "50% 25%",
+  },
 ];
 
 /** Inline styles for a speaker portrait: crop position plus optional zoom. */

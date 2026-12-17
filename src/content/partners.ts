@@ -30,6 +30,26 @@ export const MEDIA_PARTNERS: Partner[] = [
       "We specialize in transforming influential professionals into impactful personal brands through strategic media, storytelling, and leadership positioning. From creating compelling digital presence to curating thought leadership, our mission is to elevate CXOs beyond titles and into the public spotlight.",
     ],
   },
+  {
+    name: "Dazeinfo",
+    logo: "/assets/media partners/dazeinfo.webp",
+    bio: [
+      "Dazeinfo is an AI-powered market intelligence and research platform built for people who make high-stakes decisions.",
+      "We help entrepreneurs, investors, and CXOs cut through noise and identify the signals that actually drive growth - using data, deep research, and continuous market tracking. From uncovering emerging trends to enabling sharper due diligence and competitive intelligence, Dazeinfo turns complex data into clear, actionable insight.",
+      "Beyond intelligence, we help growth-stage startups shape perception and build authority. Through data-backed research reports and thought leadership positioning, we enable founders to stand out in crowded markets, earn credibility with investors and customers, and move from being “one of many” to being category-relevant. The outcome is tangible - stronger investor interest, faster trust, and easier conversations around fundraising and enterprise sales.",
+      "A curated community of 50,000+ entrepreneurs, investors, and CXOs who rely on insight, not intuition, to stay ahead of the curve.",
+    ],
+  },
+  {
+    name: "The Sound of Money",
+    logo: "/assets/media partners/the-sound-of-money.webp",
+    bio: [
+      "Santosh Sirur is an accomplished banking professional, broadcaster, communication coach and podcast host with over 25 years of experience spanning private banking, financial services and broadcasting.",
+      "He holds a Master's degree in Marketing Management from the Jamnalal Bajaj Institute of Management Studies (JBIMS), Mumbai.",
+      "Throughout his banking career, he has worked with leading multinational financial institutions, including Credit Suisse, Standard Chartered Private Bank, Barclays and ICICI Bank, undertaking leadership responsibilities across private banking operations, client lifecycle management, governance, due diligence and financial crime compliance.",
+      "Alongside his corporate career, Santosh has been associated with All India Radio for over 25 years as a radio broadcaster and presenter, hosting programmes covering business, finance, current affairs, music and quizzes.",
+    ],
+  },
 ];
 
 export const SUPPORTING_PARTNERS: Partner[] = [

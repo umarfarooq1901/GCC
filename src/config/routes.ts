@@ -27,6 +27,7 @@ export const ROUTES = {
   // Conference
   conference: { path: "/conference", title: "About the Conference", section: "Conference", description: "Where GCC leaders discuss the future of global business.", status: "live" },
   speakers: { path: "/conference/speakers", title: "Speakers", section: "Conference", description: "Voices shaping the future of Global Capability Centres.", status: "live" },
+  participants: { path: "/conference/participants", title: "Participants", section: "Conference", description: "Organisations participating at India GCC Show 2027.", status: "live" },
   conferencePartners: { path: "/conference/partners", title: "Partners", section: "Conference", description: "Building stronger connections. Driving industry collaboration.", status: "live" },
   speakerEnquiry: { path: "/conference/speaker-enquiry", title: "Speaker Inquiry", section: "Conference", description: "Share your expertise. Shape the conversation.", status: "live" },
 

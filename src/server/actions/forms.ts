@@ -44,6 +44,7 @@ export async function submitRegisterInterest(input: RegisterInterestInput): Prom
       ["Job Title", d.jobTitle],
       ["Company", d.company],
       ["Email", d.email],
+      ["Phone Number", d.phone],
       ["Taking part as", INTEREST_ROLES.find((r) => r.value === d.role)?.label],
       ["Wants brochure", d.wantsBrochure ? "Yes" : "No"],
       ["Message", d.message],
@@ -78,7 +79,7 @@ export async function submitEnquiry(input: EnquiryInput): Promise<ActionResult> 
       ["Designation", d.jobTitle],
       ["Organisation", d.company],
       ["Email", d.email],
-      ["Contact Number", d.phone],
+      ["Phone Number", d.phone],
       ["Guest Category", d.guestCategory],
       ["Message", d.message],
     ],
@@ -102,7 +103,7 @@ export async function submitBusinessEnquiry(input: BusinessEnquiryInput): Promis
       ["Company Name", d.company],
       ["Designation", d.jobTitle],
       ["Official Email", d.email],
-      ["Contact Number", d.phone],
+      ["Phone Number", d.phone],
       ["Company Website", d.website],
       ["Message / Additional Requirements", d.message],
     ],
@@ -118,7 +119,10 @@ export async function subscribeNewsletter(input: NewsletterInput): Promise<Actio
     category: "Newsletter Subscription",
     summary: parsed.data.email,
     replyTo: parsed.data.email,
-    fields: [["Email", parsed.data.email]],
+    fields: [
+      ["Email", parsed.data.email],
+      ["Phone Number", parsed.data.phone],
+    ],
   });
   if (!sent) return { ok: false, message: SEND_FAILED };
   return { ok: true, message: "You're on the list. We'll send speaker and event news as it lands." };

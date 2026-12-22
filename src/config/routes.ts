@@ -43,7 +43,10 @@ export const ROUTES = {
   // Partners
   mediaPartners: { path: "/partners/media-partners", title: "Media Partners", section: "Partners", description: "Media partners supporting India GCC Show 2027.", status: "live" },
   supportingPartners: { path: "/partners/supporting-partners", title: "Supporting Partners", section: "Partners", description: "Supporting partners of India GCC Show 2027.", status: "live" },
-  industryPartners: { path: "/partners/industry-partners", title: "Industry Partners", section: "Partners", description: "Industry organisations and ecosystem partners of India GCC Show 2027.", status: "live" },
+  industryPartners: { path: "/partners/industry-partners", title: "Industrial Partner", section: "Partners", description: "Industrial partner of India GCC Show 2027.", status: "live" },
+
+  // Editions
+  hyderabad: { path: "/hyderabad", title: "India GCC Show 2027 – Hyderabad", description: "One-day exhibition and conference for the Global Capability Centre ecosystem. Date and venue to be announced.", status: "live" },
 
   // Registration
   bookPass: { path: "/book-your-pass", title: "Book Your Pass", description: "Secure your VIP Delegate Pass for India GCC Show 2027.", status: "live" },

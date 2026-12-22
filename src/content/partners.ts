@@ -3,6 +3,8 @@ export interface Partner {
   name: string;
   logo: string;
   bio?: readonly string[];
+  /** Shown with the name as a heading, e.g. "Industrial Partner". */
+  label?: string;
 }
 
 export const MEDIA_PARTNERS: Partner[] = [
@@ -59,5 +61,13 @@ export const SUPPORTING_PARTNERS: Partner[] = [
     bio: [
       "GCCVillage is a GCC ecosystem orchestration platform that connects Global Capability Centers with the right partners, capabilities and opportunities across talent, technology, innovation, workplace, academia, culture, city ecosystem and specialised business services. Built on the philosophy of “GCC at the Centre,” GCCVillage brings together GCC leaders, enterprises, startups, specialist partners, institutions and innovation ecosystems to enable meaningful collaboration and business outcomes. Its mission is simple: help GCCs access the power of an entire ecosystem through trusted connections, strategic partnerships and orchestration.",
     ],
+  },
+];
+
+export const INDUSTRY_PARTNERS: Partner[] = [
+  {
+    name: "Bangalore Chamber of Industries & Commerce",
+    logo: "/assets/industry partners/bcic.webp",
+    label: "Industrial Partner",
   },
 ];

@@ -14,6 +14,10 @@ const roleValues = INTEREST_ROLES.map((r) => r.value) as [InterestRole, ...Inter
 
 const FREE_MAIL = /@(gmail|yahoo|hotmail|outlook|live|icloud|aol|proton(mail)?|rediffmail)\./i;
 
+/** Phone number: optional leading +, then 7–20 digits, spaces, brackets or dashes. */
+const PHONE = /^\+?[\d\s()-]{7,20}$/;
+const phoneField = z.string().trim().regex(PHONE, "Please enter your phone number");
+
 export const registerInterestSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(120),
   email: z
@@ -23,6 +27,7 @@ export const registerInterestSchema = z.object({
     .refine((v) => !FREE_MAIL.test(v), "Please use your work email"),
   company: z.string().trim().min(2, "Please enter your company").max(160),
   jobTitle: z.string().trim().min(2, "Please enter your job title").max(160),
+  phone: phoneField,
   role: z.enum(roleValues, { message: "Please choose how you'd like to take part" }),
   wantsBrochure: z.boolean(),
   message: z.string().trim().max(1000),
@@ -52,13 +57,10 @@ export const enquirySchema = z
     consent: z.boolean().refine((v) => v, "Please agree so we can contact you"),
   })
   .superRefine((v, ctx) => {
-    // The Sponsorship Enquiry form also asks for a phone number.
-    if (v.kind === "sponsor" && !/^\+?[\d\s()-]{7,20}$/.test(v.phone)) {
-      ctx.addIssue({ code: "custom", path: ["phone"], message: "Please enter your phone number" });
-    }
-    // The Inner Circle invitation form also asks for a contact number and guest category.
+    // Every enquiry form asks for a phone number.
+    if (!PHONE.test(v.phone)) ctx.addIssue({ code: "custom", path: ["phone"], message: "Please enter your phone number" });
+    // The Inner Circle invitation form also asks for a guest category.
     if (v.kind !== "inner-circle") return;
-    if (!/^\+?[\d\s()-]{7,20}$/.test(v.phone)) ctx.addIssue({ code: "custom", path: ["phone"], message: "Please enter your contact number" });
     if (!v.guestCategory) ctx.addIssue({ code: "custom", path: ["guestCategory"], message: "Please choose a guest category" });
   });
 
@@ -77,7 +79,7 @@ export const businessEnquirySchema = z.object({
     .trim()
     .pipe(z.email("Please enter a valid email address"))
     .refine((v) => !FREE_MAIL.test(v), "Please use your official email address"),
-  phone: z.string().trim().regex(/^\+?[\d\s()-]{7,20}$/, "Please enter your contact number"),
+  phone: phoneField,
   website: z
     .string()
     .trim()
@@ -91,6 +93,8 @@ export type BusinessEnquiryInput = z.infer<typeof businessEnquirySchema>;
 
 export const newsletterSchema = z.object({
   email: z.string().trim().pipe(z.email("Please enter a valid email address")),
+  /** Optional here: the footer sign-up only needs an email. */
+  phone: z.string().trim().refine((v) => !v || PHONE.test(v), "Please enter a valid phone number"),
 });
 
 export type NewsletterInput = z.infer<typeof newsletterSchema>;

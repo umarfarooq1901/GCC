@@ -13,12 +13,12 @@ const logo = (file: string) => `/assets/participants/${file}.webp`;
 export const PARTICIPANTS: Participant[] = [
   { name: "Astellas", logo: logo("astellas") },
   { name: "Astera Labs", logo: logo("astera-labs") },
+  { name: "Bangalore Chamber of Industries & Commerce (BCIC)", logo: logo("bcic") },
   { name: "Bharat CXO", logo: logo("bharat-cxo") },
   { name: "BNY", logo: logo("bny") },
   { name: "Carrier", logo: logo("carrier") },
   { name: "Dr. Martens", logo: logo("dr-martens") },
   { name: "Dazeinfo", logo: logo("dazeinfo") },
-  { name: "Data Security Council of India (DSCI)", logo: logo("dsci") },
   { name: "Emerging Manufacturing Insights", logo: logo("emerging-manufacturing-insights") },
   { name: "First Citizens India", logo: logo("first-citizens-india") },
   { name: "HSBC", logo: logo("hsbc") },

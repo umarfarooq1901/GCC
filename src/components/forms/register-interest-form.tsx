@@ -23,7 +23,7 @@ export function RegisterInterestForm() {
     formState: { errors, isSubmitting },
   } = useForm<RegisterInterestInput>({
     resolver: zodResolver(registerInterestSchema),
-    defaultValues: { fullName: "", email: "", company: "", jobTitle: "", role: "delegate", wantsBrochure: false, message: "", consent: false },
+    defaultValues: { fullName: "", email: "", company: "", jobTitle: "", phone: "", role: "delegate", wantsBrochure: false, message: "", consent: false },
   });
 
   const onSubmit = handleSubmit(async (values) => {
@@ -70,6 +70,9 @@ export function RegisterInterestForm() {
             </Field>
             <Field label="Job title" error={errors.jobTitle?.message} id="ri-title">
               <input id="ri-title" autoComplete="organization-title" placeholder="Your role" className={cn(inputClass, errors.jobTitle ? "border-saffron-600" : "border-line")} {...register("jobTitle")} />
+            </Field>
+            <Field label="Phone number" error={errors.phone?.message} id="ri-phone" className="sm:col-span-2">
+              <input id="ri-phone" type="tel" autoComplete="tel" placeholder="Phone number" className={cn(inputClass, errors.phone ? "border-saffron-600" : "border-line")} {...register("phone")} />
             </Field>
             <Field label="I am a" error={errors.role?.message} id="ri-role" className="sm:col-span-2">
               <div className="relative">

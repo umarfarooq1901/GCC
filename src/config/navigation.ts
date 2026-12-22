@@ -43,7 +43,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   { title: "Exhibition", links: [link("whyExhibit"), link("exhibitors"), link("exhibitorEnquiry")] },
   { title: "Conference", links: [link("conference"), link("speakers"), link("participants"), link("conferencePartners"), link("speakerEnquiry")] },
   { title: "Sponsors", links: [link("whySponsor"), link("sponsors"), link("sponsorshipEnquiry")] },
-  { title: "Explore", links: [link("about"), link("innerCircle"), link("gccConnect"), link("mediaPartners"), link("supportingPartners"), link("industryPartners"), link("news"), link("contact")] },
+  { title: "Explore", links: [link("about"), link("innerCircle"), link("gccConnect"), link("mediaPartners"), link("supportingPartners"), link("industryPartners"), link("news"), link("contact"), link("hyderabad")] },
 ];
 
 export const LEGAL_LINKS: NavLink[] = [link("privacy"), link("terms"), link("cookies")];

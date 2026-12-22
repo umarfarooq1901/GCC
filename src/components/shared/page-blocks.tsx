@@ -121,7 +121,7 @@ export function ComingSoonPanel({ icon: Icon, title, body, children }: { icon: L
 }
 
 /** Partner logos with their bios, one row per partner, inside an OverlapPanel. */
-export function PartnerList({ partners }: { partners: readonly { name: string; logo: string; bio?: readonly string[] }[] }) {
+export function PartnerList({ partners }: { partners: readonly { name: string; logo: string; bio?: readonly string[]; label?: string }[] }) {
   return (
     <OverlapPanel>
       <RevealGroup className="divide-y divide-line">
@@ -131,6 +131,15 @@ export function PartnerList({ partners }: { partners: readonly { name: string; l
               <span aria-hidden className="bg-tricolor absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
               <Image src={p.logo} alt={p.name} fill sizes="(min-width: 1024px) 272px, 240px" className="object-contain p-5 sm:p-6" />
             </figure>
+            {p.label && (
+              <div className="text-center md:text-left">
+                <h2 className="text-2xl leading-tight font-bold sm:text-3xl">{p.name}</h2>
+                <p className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-mist px-4 py-1.5 font-display text-sm font-semibold tracking-wide text-saffron-600 uppercase">
+                  <span aria-hidden className="bg-tricolor h-[3px] w-6 rounded-full" />
+                  {p.label}
+                </p>
+              </div>
+            )}
             {p.bio && (
               <div className="space-y-4 text-[1.02rem] leading-relaxed">
                 {p.bio.map((para) => (

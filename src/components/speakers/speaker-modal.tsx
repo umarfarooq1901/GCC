@@ -79,7 +79,7 @@ export function SpeakerModal({ speakers, index, onClose, onNavigate }: SpeakerMo
           <span aria-hidden className="bg-tricolor absolute inset-x-0 top-0 z-20 h-1" />
 
           {/* Portrait */}
-          <div className="relative aspect-[4/4] bg-navy md:aspect-auto md:min-h-[34rem]">
+          <div className="relative aspect-[4/4] overflow-hidden bg-navy md:aspect-auto md:min-h-[34rem]">
             <Image
               src={speaker.image}
               alt={`Portrait of ${speaker.name}`}
@@ -132,9 +132,20 @@ export function SpeakerModal({ speakers, index, onClose, onNavigate }: SpeakerMo
             <div className="mt-7 border-t border-line pt-6">
               {speaker.bio?.length ? (
                 <div className="space-y-4 leading-relaxed">
-                  {speaker.bio.map((p) => (
-                    <p key={p.slice(0, 32)}>{p}</p>
-                  ))}
+                  {groupBio(speaker.bio).map((block) =>
+                    Array.isArray(block) ? (
+                      <ul key={block[0].slice(0, 32)} className="space-y-2.5">
+                        {block.map((item) => (
+                          <li key={item.slice(0, 32)} className="flex gap-3">
+                            <span aria-hidden className="bg-tricolor mt-[0.7em] h-[3px] w-3 shrink-0 rounded-full" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p key={block.slice(0, 32)}>{block}</p>
+                    ),
+                  )}
                 </div>
               ) : (
                 <p className="leading-relaxed">
@@ -195,4 +206,18 @@ export function SpeakerModal({ speakers, index, onClose, onNavigate }: SpeakerMo
       )}
     </dialog>
   );
+}
+
+/** Bio lines starting with "• " become bullet lists; consecutive bullets are grouped. */
+function groupBio(lines: readonly string[]): (string | string[])[] {
+  const blocks: (string | string[])[] = [];
+  for (const line of lines) {
+    if (line.startsWith("• ")) {
+      const item = line.slice(2);
+      const last = blocks.at(-1);
+      if (Array.isArray(last)) last.push(item);
+      else blocks.push([item]);
+    } else blocks.push(line);
+  }
+  return blocks;
 }

@@ -194,9 +194,7 @@ export const SUPPORTING_PARTNERS_PAGE = {
 } as const;
 
 export const INDUSTRY_PARTNERS_PAGE = {
-  headline: "Our Industry Partners",
-  title: "Updates Coming Soon!",
-  body: "We are working with leading industry organisations and ecosystem partners. Check back soon for announcements.",
+  headline: "Our Industrial Partner",
 } as const;
 
 /* ---------------------------------------------------------- Book Your Pass */

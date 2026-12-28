@@ -53,7 +53,9 @@ export const ROUTES = {
   growBusiness: { path: "/grow-your-business", title: "Grow Your Business", description: "Sponsorship and exhibition enquiries for India GCC Show 2027.", status: "live" },
 
   // Standalone
-  news: { path: "/news", title: "News & Insights", description: "Stay ahead of the GCC conversation.", status: "live" },
+  news: { path: "/news", title: "News & Blogs", description: "Stay ahead of the GCC conversation.", status: "live" },
+  industryInsights: { path: "/industry-insights", title: "Industry Insights", description: "Industry insights from the GCC ecosystem.", status: "building" },
+  faq: { path: "/faq", title: "FAQ", description: "Frequently asked questions about India GCC Show 2027.", status: "live" },
   contact: { path: "/contact", title: "Get In Touch", description: "Contact the India GCC Show team.", status: "live" },
   /** Temporary target of "Book Your VIP Pass" until the delegate payment form is ready (see VIP_PASS.bookingUrl). */
   register: { path: "/register", title: "Register", description: "Register for India GCC Show 2027.", status: "live" },

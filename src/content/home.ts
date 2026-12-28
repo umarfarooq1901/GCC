@@ -203,3 +203,11 @@ export const REGISTER = {
   body: "Tell us who you are and how you'd like to take part. Our team will get back to you with next steps.",
   promises: ["Early access when passes open", "First look at the speaker line-up", "Help choosing the right way to take part"],
 } as const;
+
+/** Scrolling early bird banner above the header on the home page. */
+export const EARLY_BIRD_BANNER = {
+  label: "EARLY BIRD OFFER IS LIVE!",
+  before: "Get",
+  highlight: "15% OFF",
+  after: "on Exhibition & Sponsorship Packages at India GCC Show 2027. Offer ends 2 January 2027. Secure your package today!",
+} as const;

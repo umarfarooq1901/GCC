@@ -12,6 +12,7 @@ import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 import { HeaderEventStrip } from "./header-event-strip";
 import { EarlyBirdBanner } from "./early-bird-banner";
+import { HeaderPartner } from "./header-partner";
 import { NavDropdown } from "./nav-dropdown";
 import { MobileMenu } from "./mobile-menu";
 
@@ -37,7 +38,10 @@ export function SiteHeader() {
         {/* Tier 1: top bar */}
         <div className={cn("relative bg-white transition-shadow duration-300", scrolled && "shadow-[0_8px_30px_-18px_rgba(10,33,76,0.35)]")}>
           <Container wide className={cn("flex items-center justify-between gap-6 transition-[padding] duration-300", scrolled ? "py-2.5" : "py-3.5 lg:py-5")}>
-            <Logo preload className={cn("transition-[width] duration-300", scrolled && "lg:w-[220px]")} />
+            <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+              <Logo preload className={cn("transition-[width] duration-300", scrolled && "lg:w-[220px]")} />
+              <HeaderPartner compact={scrolled} />
+            </div>
 
             <div className="hidden min-w-0 xl:block">
               <HeaderEventStrip compact={scrolled} />
